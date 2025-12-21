@@ -1,29 +1,25 @@
 import { ApolloServer } from '@apollo/server';
 import { startStandaloneServer } from '@apollo/server/standalone';
+import { db } from './db.js';
 const typeDefs = `#graphql
 
-  type Book {
-    title: String
-    author: String
-  }
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  age: Int
+  role: String
+}
 
-  type Query {
-    books: [Book]
-  }
+type Query {
+  users: [User]
+  user(id: ID!): User
+}
+
 `;
-const books = [
-    {
-        title: 'The Awakening',
-        author: 'Kate Chopin',
-    },
-    {
-        title: 'City of Glass',
-        author: 'Paul Auster',
-    },
-];
 const resolvers = {
     Query: {
-        books: () => books,
+        users: () => db.users,
     },
 };
 const server = new ApolloServer({
